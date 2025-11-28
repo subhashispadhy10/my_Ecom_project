@@ -1,0 +1,86 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Buy Now{% endblock title %}
+{% block main-content %}
+<div class="container my-5">
+    <div class="row">
+        <h3>Welcome Sonam</h3>
+        <div class="col-sm-2 border-end">
+            <ul class="list-unstyled">
+                <li class="d-grid"><a href="{% url 'orders' %}" class="btn btn-primary">Orders</a></li>
+            </ul>
+        </div>
+        <div class="col-sm-9 offset-sm-1">
+            <div class="col-sm-9 offset-sm-1">
+                {% for i in order_placed %}
+                <div class="col-sm-6"> <strong>Order {{forloop.counter}}</strong>
+
+                    <div class="row cart-item">
+                        <div class="col-sm-3 text-center align-self-center"><img src="{{i.product.product_image.url}}"
+                                alt="" srcset="" class="img-fluid img-thumbnail shadow-sm" height="150" width="150">
+                        </div>
+                        <div class="col-sm-9">
+                            <div>
+                                <h5>{{i.product.title}}</h5>
+                                <div class="my-3">
+                                    <label for="quantity">Quantity:</label>
+                                    <a class="minus-cart btn" pid="{{i.product.id}}"><i
+                                            class="fas fa-minus-square fa-lg"></i></a>
+                                    <span id="quantity">{{i.quantity}}</span>
+                                    <a class="plus-cart btn" pid="{{i.product.id}}"><i
+                                            class="fas fa-plus-square fa-lg"></i></a>
+                                    <p class="mb-0"><span>Rs. {{i.totalcost}}</span></p>
+
+                                </div>
+
+                                <div class=" d-flex justify-content-between">
+
+                                    <div class="col-sm-9">
+
+                                        <p><strong>Order Status: {{i.status_update}}</strong></p>
+                                        {% if i.status_update == 'pending' %}
+                                        <div class="progress">
+                                            <div class="progress-bar bg-warning" role="progressbar"
+                                                aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"
+                                                style="width:20%">
+
+                                            </div>
+                                        </div>
+                                        {% endif %}
+
+                                       {% if i.status_update == 'Accepted' %}
+                                        <div class="progress">
+                                            <div class="progress-bar bg-info" role="progressbar"
+                                                aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"
+                                                style="width:60%">
+
+                                            </div>
+                                        </div>
+                                        {% endif %}
+
+
+                                     {% if i.status_update == 'Deliverd' %}
+                                        <div class="progress">
+                                            <div class="progress-bar bg-success" role="progressbar"
+                                                aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"
+                                                style="width:100%">
+
+                                            </div>
+                                        </div>
+                                        {% endif %}
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <hr>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock main-content %}
